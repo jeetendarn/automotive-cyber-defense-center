@@ -1,0 +1,72 @@
+{% extends "soc/base.html" %}
+
+{% block content %}
+
+<div class="page-title">
+
+    <h2>🚨 Incident Response Center</h2>
+
+    <p>
+        Incident Management & Analyst Workflow
+    </p>
+
+</div>
+
+<div class="kpi-grid">
+
+    <div class="glass-card">
+        <h5>Open</h5>
+        <h1 id="openCount">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Investigating</h5>
+        <h1 id="investigatingCount">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Closed</h5>
+        <h1 id="closedCount">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Total Incidents</h5>
+        <h1 id="totalCount">0</h1>
+    </div>
+
+</div>
+
+<div class="glass-card section">
+
+    <h3>📋 Incident Queue</h3>
+
+    <table class="table table-dark">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Incident</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="incidentTable"></tbody>
+
+    </table>
+
+</div>
+
+<div class="glass-card section">
+
+    <h3>🕒 Incident Activity Timeline</h3>
+
+    <div id="incidentTimeline"></div>
+
+</div>
+
+<script src="/static/js/incidents.js"></script>
+
+{% endblock %}

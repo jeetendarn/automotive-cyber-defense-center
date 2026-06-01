@@ -1,0 +1,103 @@
+{% extends "soc/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h2>
+        🗂 SOC Case Management
+    </h2>
+
+    <p>
+        Investigation Workflow Center
+    </p>
+
+</div>
+
+<div class="cases-grid">
+
+    <!-- CASE TABLE -->
+
+    <div class="glass-card">
+
+        <h3>Open Cases</h3>
+
+        <table
+        class="table table-dark">
+
+            <thead>
+
+                <tr>
+
+                    
+
+<th>ID</th>
+
+<th>Incident</th>
+
+<th>Status</th>
+
+<th>Priority</th>
+
+<th>Owner</th>
+
+
+
+                </tr>
+
+            </thead>
+
+            <tbody
+            id="casesTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- NOTES PANEL -->
+
+    <div class="glass-card">
+
+      <hr>
+
+<h5>Assign Analyst</h5>
+
+<input
+id="assignIncident"
+class="form-control mb-2"
+placeholder="Incident ID">
+
+<input
+id="assignUser"
+class="form-control mb-2"
+placeholder="SOC Analyst">
+
+<button
+class="btn btn-warning"
+onclick="assignCase()">
+
+Assign
+
+</button>
+
+    </div>
+
+</div>
+
+<div class="glass-card mt-4">
+
+    <h3>
+        📜 Investigation Timeline
+    </h3>
+
+    <div id="caseTimeline">
+
+    </div>
+
+</div>
+
+<script src="/static/js/cases.js"></script>
+
+{% endblock %}

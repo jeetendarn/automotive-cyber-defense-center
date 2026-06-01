@@ -1,0 +1,86 @@
+{% extends "soc/base.html" %}
+
+{% block content %}
+
+<div class="page-title">
+    <h2>🎯 Threat Intelligence Center</h2>
+    <p>Live Threat Hunting & MITRE Analysis</p>
+</div>
+
+<div class="kpi-grid">
+
+    <div class="glass-card">
+        <h5>Total Threats</h5>
+        <h1 id="totalThreats">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Critical</h5>
+        <h1 id="criticalThreats">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>High</h5>
+        <h1 id="highThreats">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Medium</h5>
+        <h1 id="mediumThreats">0</h1>
+    </div>
+
+</div>
+
+<div class="glass-card section">
+
+    <h3>🚨 Live Threat Feed</h3>
+
+    <table class="table table-dark">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ECU</th>
+                <th>Threat</th>
+                <th>Severity</th>
+            </tr>
+        </thead>
+
+        <tbody id="threatTable"></tbody>
+
+    </table>
+
+</div>
+
+<div class="chart-grid">
+
+    <div class="glass-card">
+
+        <h3>MITRE ATT&CK Mapping</h3>
+
+        <canvas id="mitreChart"></canvas>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h3>Threat Distribution</h3>
+
+        <canvas id="threatDistribution"></canvas>
+
+    </div>
+
+</div>
+
+<div class="glass-card section">
+
+    <h3>🧠 Threat Intelligence Database</h3>
+
+    <div id="intelBox"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/threats.js"></script>
+
+{% endblock %}

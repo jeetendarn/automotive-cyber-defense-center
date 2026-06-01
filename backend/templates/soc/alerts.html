@@ -1,0 +1,93 @@
+{% extends "soc/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h2>🔔 Alerts Center</h2>
+
+    <p>Security Alert Management Console</p>
+
+</div>
+
+<!-- KPI -->
+
+<div class="kpi-grid">
+
+    <div class="glass-card">
+        <h5>Total Alerts</h5>
+        <h1 id="totalAlerts">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>High Severity</h5>
+        <h1 id="highAlerts">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Open Alerts</h5>
+        <h1 id="openAlerts">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Resolved Alerts</h5>
+        <h1 id="resolvedAlerts">0</h1>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="glass-card section">
+
+    <h3>🚨 Live Alert Queue</h3>
+
+    <table class="table table-dark table-hover">
+
+        <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Timestamp</th>
+            <th>Alert</th>
+            <th>Severity</th>
+            <th>Status</th>
+        </tr>
+
+        </thead>
+
+        <tbody id="alertsTable">
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- CHARTS -->
+
+<div class="chart-grid">
+
+    <div class="glass-card">
+
+        <h3>Severity Distribution</h3>
+
+        <div class="chart-container">
+            <canvas id="severityChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h3>Alert Status Overview</h3>
+
+        <div id="statusOverview"></div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/alerts.js"></script>
+
+{% endblock %}

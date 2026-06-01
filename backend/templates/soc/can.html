@@ -1,0 +1,125 @@
+{% extends "soc/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h2>📡 CAN Monitor</h2>
+
+    <p>Real-Time Vehicle Network Monitoring</p>
+
+</div>
+
+<!-- KPI CARDS -->
+
+<div class="kpi-grid">
+
+    <div class="glass-card">
+        <h5>Total Messages</h5>
+        <h1 id="msgCount">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Engine Messages</h5>
+        <h1 id="engineCount">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Brake Messages</h5>
+        <h1 id="brakeCount">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Network Status</h5>
+        <h1 style="color:#00ff88;">
+            HEALTHY
+        </h1>
+    </div>
+
+</div>
+
+<!-- LIVE CAN TABLE -->
+
+<div class="glass-card section">
+
+    <h3>🚗 Live CAN Stream</h3>
+
+    <table class="table table-dark table-hover">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>ECU</th>
+                <th>CAN ID</th>
+                <th>Type</th>
+                <th>Value</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="canTable">
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ECU STATUS -->
+
+<div class="glass-card section">
+
+    <h3>🟢 ECU Health Status</h3>
+
+    <div class="vehicle-map">
+
+        <div class="node">
+            Engine ECU
+        </div>
+
+        <div class="node">
+            Gateway ECU
+        </div>
+
+        <div class="node">
+            Brake ECU
+        </div>
+
+        <div class="node">
+            Infotainment ECU
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHARTS -->
+
+<div class="chart-grid">
+
+    <div class="glass-card">
+
+        <h3>Message Analytics</h3>
+
+        <div class="chart-container">
+            <canvas id="messageChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h3>ECU Activity</h3>
+
+        <div class="chart-container">
+            <canvas id="ecuChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/can.js"></script>
+
+{% endblock %}

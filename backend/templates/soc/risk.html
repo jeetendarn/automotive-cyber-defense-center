@@ -1,0 +1,80 @@
+{% extends "soc/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h2>⚠ Risk Center</h2>
+
+    <p>Vehicle Cyber Risk Assessment Dashboard</p>
+
+</div>
+
+<!-- KPI -->
+
+<div class="kpi-grid">
+
+    <div class="glass-card">
+        <h5>Risk Score</h5>
+        <h1 id="riskScore">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Risk Level</h5>
+        <h1 id="riskLevel">LOW</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Total Threats</h5>
+        <h1 id="totalThreats">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>High Risk ECU</h5>
+        <h1 id="highRiskEcu">-</h1>
+    </div>
+
+</div>
+
+<!-- CHARTS -->
+
+<div class="chart-grid">
+
+    <div class="glass-card">
+
+        <h3>ECU Risk Distribution</h3>
+
+        <div class="chart-container">
+            <canvas id="ecuRiskChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h3>Risk Trend</h3>
+
+        <div class="chart-container">
+            <canvas id="riskTrendChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EXECUTIVE PANEL -->
+
+<div class="glass-card section">
+
+    <h3>📊 Executive Risk Assessment</h3>
+
+    <div id="riskSummary">
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/risk.js"></script>
+
+{% endblock %}

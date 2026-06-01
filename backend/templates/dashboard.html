@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automotive Cyber Defense Center</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #0b0f1a;
+        }
+
+        .card h2 {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        table {
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body class="text-light">
+<div id="popup-container"
+     style="
+     position:fixed;
+     top:20px;
+     right:20px;
+     z-index:9999;">
+</div>
+<div class="container mt-4">
+
+    <!-- TITLE -->
+    <h1 class="text-center mb-4 text-info">
+        🚗 Automotive Cyber Defense Center
+    </h1>
+
+    <!-- STATS CARDS -->
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h5>Vehicles Online</h5>
+                    <h2>1</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h5>ECUs Active</h5>
+                    <h2>4</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body text-center">
+                    <h5>Total Messages</h5>
+                    <h2 id="total_can">{{ total_messages }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body text-center">
+                    <h5>Threats Detected</h5>
+                    <h2 id="total_threats">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+<h3 class="text-warning">
+📜 Event Timeline
+</h3>
+
+<div
+ id="timeline"
+ class="bg-dark p-3 rounded"
+ style="
+ height:300px;
+ overflow-y:auto;
+ ">
+</div>
+
+    </div>
+
+        <hr>
+
+    <h3 class="text-warning">🧠 ECU Risk Monitor</h3>
+
+    <div class="row">
+        <div class="col-md-3">
+    <div class="card bg-info text-dark">
+        <div class="card-body">
+            <h5>Risk Level</h5>
+
+            <h2 id="risk_level">
+                LOW
+            </h2>
+        </div>
+    </div>
+</div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body text-center">
+                    <h5>Engine ECU Risk</h5>
+                    <h2 id="engine_risk">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body text-center">
+                    <h5>Brake ECU Risk</h5>
+                    <h2 id="brake_risk">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-info text-dark">
+                <div class="card-body text-center">
+                    <h5>Infotainment Risk</h5>
+                    <h2 id="infotainment_risk">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-secondary text-white">
+                <div class="card-body text-center">
+                    <h5>Gateway Risk</h5>
+                    <h2 id="gateway_risk">0</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- CAN TABLE -->
+    <h3 class="text-info">📡 Live CAN Messages</h3>
+
+    <table class="table table-dark table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ECU</th>
+                <th>CAN ID</th>
+                <th>Message Type</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+
+        <tbody id="can_table">
+            {% for msg in messages %}
+            <tr>
+                <td>{{ msg.id }}</td>
+                <td>{{ msg.source_ecu }}</td>
+                <td>{{ msg.can_id }}</td>
+                <td>{{ msg.message_type }}</td>
+                <td>{{ msg.value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+<hr>
+
+<h3 class="text-info">
+📈 Threat Analytics
+</h3>
+
+<canvas id="threatChart"></canvas>
+    <!-- THREATS TABLE -->
+    <h3 class="text-danger">⚠️ Threat Feed</h3>
+
+    <table class="table table-dark table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ECU</th>
+                <th>Threat Type</th>
+                <th>Severity</th>
+            </tr>
+        </thead>
+
+        <tbody id="threat_table">
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- LIVE UPDATE SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// Create chart once
+const ctx = document.getElementById("threatChart");
+
+const threatChart = new Chart(ctx, {
+
+    type: "bar",
+
+    data: {
+        labels: [
+            "Overspeed",
+            "Brake Attack",
+            "Infotainment"
+        ],
+
+        datasets: [{
+            label: "Detected Threats",
+            data: [0, 0, 0]
+        }]
+    },
+
+    options: {
+        responsive: true
+    }
+});
+
+
+async function fetchData() {
+
+    try {
+
+        const canRes = await fetch("/live/can");
+        const threatRes = await fetch("/live/threats");
+        const statsRes = await fetch("/live/stats");
+        const riskRes = await fetch("/risk-score");
+
+        const canData = await canRes.json();
+        const threatData = await threatRes.json();
+        const stats = await statsRes.json();
+        const risk = await riskRes.json();
+
+        // ==========================
+        // TOP CARDS
+        // ==========================
+
+        document.getElementById("total_can").innerText =
+            stats.total_can;
+
+        document.getElementById("total_threats").innerText =
+            stats.total_threats;
+
+        document.getElementById("risk_level").innerText =
+            risk.risk_level;
+
+        // ==========================
+        // ECU RISK COUNTS
+        // ==========================
+
+        let engineRisk = 0;
+        let brakeRisk = 0;
+        let infotainmentRisk = 0;
+        let gatewayRisk = 0;
+
+        threatData.forEach(t => {
+
+            if (t.source_ecu === "Engine ECU")
+                engineRisk++;
+
+            if (t.source_ecu === "Brake ECU")
+                brakeRisk++;
+
+            if (t.source_ecu === "Infotainment ECU")
+                infotainmentRisk++;
+
+            if (t.source_ecu === "Gateway ECU")
+                gatewayRisk++;
+        });
+
+        document.getElementById("engine_risk").innerText =
+            engineRisk;
+
+        document.getElementById("brake_risk").innerText =
+            brakeRisk;
+
+        document.getElementById("infotainment_risk").innerText =
+            infotainmentRisk;
+
+        document.getElementById("gateway_risk").innerText =
+            gatewayRisk;
+
+        // ==========================
+        // CAN TABLE
+        // ==========================
+
+        let canTable =
+            document.getElementById("can_table");
+
+        canTable.innerHTML = "";
+
+        canData.forEach(row => {
+
+            canTable.innerHTML += `
+            <tr>
+                <td>${row.id}</td>
+                <td>${row.source_ecu}</td>
+                <td>${row.can_id}</td>
+                <td>${row.message_type}</td>
+                <td>${row.value}</td>
+            </tr>
+            `;
+        });
+
+        // ==========================
+        // THREAT TABLE
+        // ==========================
+
+        let threatTable =
+            document.getElementById("threat_table");
+
+        threatTable.innerHTML = "";
+
+        threatData.forEach(row => {
+
+            threatTable.innerHTML += `
+            <tr style="color:#ff4d4d;">
+                <td>${row.id}</td>
+                <td>${row.source_ecu}</td>
+                <td>${row.threat_type}</td>
+                <td>${row.severity}</td>
+            </tr>
+            `;
+        });
+
+        // ==========================
+        // THREAT CHART
+        // ==========================
+
+        let overspeed = 0;
+        let brake = 0;
+        let infotainment = 0;
+
+        threatData.forEach(t => {
+
+            if (t.threat_type === "OVERSPEED_ATTACK")
+                overspeed++;
+
+            if (t.threat_type === "BRAKE_MANIPULATION_ATTACK")
+                brake++;
+
+            if (t.threat_type === "INFOTAINMENT_ABUSE")
+                infotainment++;
+        });
+
+        threatChart.data.datasets[0].data = [
+            overspeed,
+            brake,
+            infotainment
+        ];
+
+        threatChart.update();
+
+    }
+
+    catch(error) {
+
+        console.log("Dashboard Error:", error);
+
+    }
+}
+
+// Initial load
+fetchData();
+
+// Refresh every 3 sec
+setInterval(fetchData, 3000);
+
+</script>
+
+<script>
+
+const socket =
+new WebSocket(
+"ws://127.0.0.1:8000/ws"
+);
+
+socket.onmessage = function(event){
+
+    const data =
+    JSON.parse(event.data);
+
+    console.log(
+        "LIVE EVENT:",
+        data
+    );
+
+    if(data.event === "THREAT"){
+
+        alert(
+            "🚨 " +
+            data.threat_type +
+            " detected from " +
+            data.source_ecu
+        );
+    }
+};
+
+</script>
+
+<script>
+
+const socket =
+new WebSocket(
+    "ws://127.0.0.1:8000/ws"
+);
+
+socket.onmessage = function(event){
+
+    const data =
+    JSON.parse(event.data);
+
+    if(data.event === "THREAT"){
+
+        showThreatPopup(data);
+    }
+};
+
+function showThreatPopup(data){
+
+    const popup =
+    document.createElement("div");
+
+    popup.className =
+    "alert alert-danger position-fixed";
+
+    popup.style.top = "20px";
+    popup.style.right = "20px";
+    popup.style.zIndex = "9999";
+    popup.style.width = "350px";
+
+    popup.innerHTML =
+    `
+    🚨 <b>${data.threat_type}</b><br>
+    ECU: ${data.source_ecu}<br>
+    Severity: ${data.severity}
+    `;
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => {
+        popup.remove();
+    }, 5000);
+}
+
+</script>
+
+<script>
+
+const socket =
+new WebSocket(
+"ws://127.0.0.1:8000/ws"
+);
+
+socket.onmessage = function(event){
+
+    const data =
+    JSON.parse(event.data);
+
+    if(data.event === "THREAT"){
+
+        const popup =
+        document.createElement("div");
+
+        popup.className =
+        "alert alert-danger shadow";
+
+        popup.style.width =
+        "350px";
+
+        popup.innerHTML =
+        `
+        🚨 Threat Detected<br>
+        ECU: ${data.source_ecu}<br>
+        Type: ${data.threat_type}<br>
+        Severity: ${data.severity}
+        `;
+
+        document
+        .getElementById(
+            "popup-container"
+        )
+        .prepend(popup);
+
+        setTimeout(() => {
+            popup.remove();
+        }, 5000);
+    }
+};
+const timelineRes =
+await fetch("/timeline");
+
+const timelineData =
+await timelineRes.json();
+
+let timeline =
+document.getElementById(
+"timeline"
+);
+
+timeline.innerHTML = "";
+
+timelineData.forEach(item => {
+
+    timeline.innerHTML += `
+    <div class="border-bottom p-2">
+        <b>${item.event}</b>
+        <br>
+        Severity:
+        ${item.severity}
+        <br>
+        Time:
+        ${item.time}
+    </div>
+    `;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{% extends "soc/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h2>📊 Analytics Center</h2>
+
+    <p>Security Intelligence & Executive Analytics</p>
+
+</div>
+
+<!-- KPI -->
+
+<div class="kpi-grid">
+
+    <div class="glass-card">
+        <h5>Open Incidents</h5>
+        <h1 id="openIncidents">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Closed Incidents</h5>
+        <h1 id="closedIncidents">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Total Alerts</h5>
+        <h1 id="totalAlerts">0</h1>
+    </div>
+
+    <div class="glass-card">
+        <h5>Total Threats</h5>
+        <h1 id="totalThreats">0</h1>
+    </div>
+
+</div>
+
+<!-- MITRE -->
+
+<div class="glass-card section">
+
+    <h3>🛡 MITRE ATT&CK Mapping</h3>
+
+    <div id="mitreBox"></div>
+
+</div>
+
+<!-- CHARTS -->
+
+<div class="chart-grid">
+
+    <div class="glass-card">
+
+        <h3>Threat Trends</h3>
+
+        <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h3>ECU Risk Analytics</h3>
+
+        <div class="chart-container">
+            <canvas id="riskChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EXECUTIVE -->
+
+<div class="glass-card section">
+
+    <h3>📈 Executive Security Summary</h3>
+
+    <div id="executiveSummary">
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/analytics.js"></script>
+
+{% endblock %}
